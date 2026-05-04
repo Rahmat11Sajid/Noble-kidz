@@ -1,0 +1,120 @@
+{% comment %}
+  Noble Kidz product card (BEM ui-card). Requires common.css.
+  Accepts: product, section_id, show_rating, show_wishlist, wishlist_url, wishlist_aria_label, lazy_load
+{% endcomment %}
+{%- liquid
+  assign lazy = lazy_load | default: true
+  assign variant = product.selected_or_first_available_variant
+  assign age_badge = product.metafields.custom.age_badge.value
+-%}
+<article class="ui-card">
+  <div class="ui-card__media">
+    {%- if show_wishlist and wishlist_url != blank -%}
+      <a
+        href="{{ wishlist_url }}"
+        class="ui-card__wishlist focus-inset"
+        aria-label="{{ wishlist_aria_label | escape }}"
+        rel="nofollow"
+      >
+        <span class="svg-wrapper" aria-hidden="true">{{ 'icon-heart.svg' | inline_asset_content }}</span>
+      </a>
+    {%- endif -%}
+    {%- if age_badge != blank -%}
+      <span class="ui-card__badge-age">{{ age_badge | escape }}</span>
+    {%- endif -%}
+    <a href="{{ product.url }}" class="ui-card__media-link" aria-hidden="true" tabindex="-1">
+        {%- if product.featured_media -%}
+          {%- if lazy == false -%}
+            {{
+              product.featured_media
+              | image_url: width: 800, format: 'webp'
+              | image_tag:
+                loading: 'eager',
+                widths: '200, 400, 600, 800',
+                sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+                alt: product.featured_media.alt | default: product.title,
+                class: 'motion-reduce'
+            }}
+          {%- else -%}
+            {{
+              product.featured_media
+              | image_url: width: 800, format: 'webp'
+              | image_tag:
+                loading: 'lazy',
+                decoding: 'async',
+                widths: '200, 400, 600, 800',
+                sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+                alt: product.featured_media.alt | default: product.title,
+                class: 'motion-reduce'
+            }}
+          {%- endif -%}
+      {%- else -%}
+        {{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </a>
+  </div>
+  <div class="ui-card__body">
+    <h3 class="ui-card__title">
+      <a href="{{ product.url }}">{{ product.title | escape }}</a>
+    </h3>
+
+    {%- if show_rating and product.metafields.reviews.rating.value != blank -%}
+      {%- liquid
+        assign rating_decimal = 0
+        assign decimal = product.metafields.reviews.rating.value.rating | modulo: 1
+        if decimal >= 0.3 and decimal <= 0.7
+          assign rating_decimal = 0.5
+        elsif decimal > 0.7
+          assign rating_decimal = 1
+        endif
+      -%}
+      <div class="ui-rating--shopify">
+        <span
+          class="rating"
+          role="img"
+          aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: product.metafields.reviews.rating.value, rating_max: product.metafields.reviews.rating.value.scale_max }}"
+        >
+          <span
+            aria-hidden="true"
+            class="rating-star"
+            style="--rating: {{ product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"
+          ></span>
+        </span>
+      </div>
+    {%- endif -%}
+
+    <div class="ui-card__footer">
+      <div class="ui-price">
+        {%- if variant.compare_at_price > variant.price -%}
+          <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+          {{ variant.price | money }}
+          <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+          <span class="ui-price--compare">{{ variant.compare_at_price | money }}</span>
+        {%- else -%}
+          {{ variant.price | money }}
+        {%- endif -%}
+      </div>
+
+      {%- if product -%}
+        {%- form 'product', product, class: 'nk-product-card__form' -%}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+          <input type="hidden" name="return_to" value="{{ request.path }}">
+          <button
+            type="submit"
+            name="add"
+            class="ui-btn ui-btn--primary ui-btn--full nk-product-card__submit"
+            {% if variant.available == false %}
+              disabled
+            {% endif %}
+          >
+            {%- if variant.available -%}
+              {{ 'products.product.add_to_cart' | t }}
+            {%- else -%}
+              {{ 'products.product.sold_out' | t }}
+            {%- endif -%}
+          </button>
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+  </div>
+</article>

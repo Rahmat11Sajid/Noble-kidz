@@ -1,0 +1,346 @@
+/* Noble Kidz — global design tokens and BEM UI primitives (shared across sections/header/footer) */
+:root {
+  /* Spacing scale — tune against design-reference exports */
+  --nk-space-1: 0.4rem;
+  --nk-space-2: 0.8rem;
+  --nk-space-3: 1.2rem;
+  --nk-space-4: 1.6rem;
+  --nk-space-5: 2.4rem;
+  --nk-space-6: 3.2rem;
+  --nk-space-7: 4.8rem;
+  --nk-space-8: 6.4rem;
+
+  /* Breakpoints aligned with Dawn */
+  --nk-bp-tablet: 750px;
+  --nk-bp-desktop: 990px;
+
+  /* Brand palette — replace with Figma values when exports are available */
+  --nk-color-ink: #1a1a2e;
+  --nk-color-ink-muted: #454563;
+  --nk-color-surface: #fff8f3;
+  --nk-color-surface-2: #ffffff;
+  --nk-color-accent: #e85d75;
+  --nk-color-accent-dark: #c43d58;
+  --nk-color-highlight: #7ec8e3;
+  --nk-color-warm: #ffb685;
+  --nk-color-badge-bg: #fff0e5;
+  --nk-color-success: #2d6a4f;
+
+  --nk-font-heading: var(--font-heading-family);
+  --nk-font-body: var(--font-body-family);
+
+  --nk-radius-sm: 0.6rem;
+  --nk-radius-md: 1.2rem;
+  --nk-radius-lg: 2rem;
+  --nk-radius-pill: 999rem;
+
+  --nk-shadow-card: 0 0.4rem 2.4rem rgba(26, 26, 46, 0.08);
+  --nk-shadow-soft: 0 1.2rem 3.2rem rgba(26, 26, 46, 0.12);
+
+  --nk-transition: 0.25s ease;
+}
+
+/* Typography */
+.ui-heading--1 {
+  margin: 0;
+  font-family: var(--nk-font-heading);
+  font-weight: var(--font-heading-weight);
+  font-style: var(--font-heading-style);
+  font-size: clamp(3.2rem, 4vw + 2rem, 5.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--nk-color-ink);
+}
+
+.ui-heading--2 {
+  margin: 0;
+  font-family: var(--nk-font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(2.4rem, 2vw + 1.8rem, 3.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--nk-color-ink);
+}
+
+.ui-heading--3 {
+  margin: 0;
+  font-family: var(--nk-font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 1.8rem;
+  line-height: 1.25;
+  color: var(--nk-color-ink);
+}
+
+.ui-text {
+  margin: 0;
+  font-family: var(--nk-font-body);
+  font-size: 1.6rem;
+  line-height: 1.55;
+  color: var(--nk-color-ink-muted);
+}
+
+.ui-text--sm {
+  font-size: 1.4rem;
+  line-height: 1.45;
+}
+
+/* Buttons */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nk-space-2);
+  padding: 1.2rem 2.4rem;
+  font-family: var(--nk-font-body);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--nk-radius-pill);
+  border: 0.2rem solid transparent;
+  cursor: pointer;
+  transition: background-color var(--nk-transition), color var(--nk-transition), border-color var(--nk-transition),
+    box-shadow var(--nk-transition), transform var(--nk-transition);
+}
+
+.ui-btn:focus-visible {
+  outline: 0.2rem solid var(--nk-color-highlight);
+  outline-offset: 0.2rem;
+}
+
+.ui-btn--primary {
+  background: var(--nk-color-accent);
+  color: #fff;
+  box-shadow: 0 0.4rem 1.6rem rgba(232, 93, 117, 0.35);
+}
+
+.ui-btn--primary:hover {
+  background: var(--nk-color-accent-dark);
+  transform: translateY(-0.1rem);
+}
+
+.ui-btn--secondary {
+  background: transparent;
+  color: var(--nk-color-ink);
+  border-color: rgba(26, 26, 46, 0.2);
+}
+
+.ui-btn--secondary:hover {
+  border-color: var(--nk-color-accent);
+  color: var(--nk-color-accent);
+}
+
+.ui-btn--full {
+  width: 100%;
+}
+
+.ui-btn:disabled,
+.ui-btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Layout utilities */
+.ui-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nk-space-4);
+}
+
+.ui-stack--sm {
+  gap: var(--nk-space-3);
+}
+
+.ui-stack--lg {
+  gap: var(--nk-space-6);
+}
+
+.ui-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nk-space-3);
+}
+
+.ui-grid {
+  display: grid;
+  gap: var(--nk-space-4);
+}
+
+/* Product card (BEM: ui-card) */
+.ui-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--nk-color-surface-2);
+  border-radius: var(--nk-radius-md);
+  box-shadow: var(--nk-shadow-card);
+  overflow: hidden;
+  transition: box-shadow var(--nk-transition), transform var(--nk-transition);
+}
+
+.ui-card:hover {
+  box-shadow: var(--nk-shadow-soft);
+  transform: translateY(-0.3rem);
+}
+
+.ui-card__media {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: rgba(26, 26, 46, 0.04);
+}
+
+.ui-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ui-card__wishlist {
+  position: absolute;
+  top: var(--nk-space-3);
+  right: var(--nk-space-3);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--nk-color-accent);
+  box-shadow: var(--nk-shadow-card);
+  transition: transform var(--nk-transition), color var(--nk-transition);
+}
+
+.ui-card__wishlist:hover {
+  transform: scale(1.06);
+  color: var(--nk-color-accent-dark);
+}
+
+.ui-card__wishlist .svg-wrapper {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+}
+
+.ui-card__badge-age {
+  position: absolute;
+  top: var(--nk-space-3);
+  left: var(--nk-space-3);
+  z-index: 2;
+  padding: var(--nk-space-1) var(--nk-space-3);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nk-color-ink);
+  background: var(--nk-color-badge-bg);
+  border-radius: var(--nk-radius-pill);
+}
+
+.ui-card__body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: var(--nk-space-2);
+  padding: var(--nk-space-4);
+}
+
+.ui-card__title {
+  margin: 0;
+  font-family: var(--nk-font-heading);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ui-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ui-card__title a:hover {
+  color: var(--nk-color-accent);
+}
+
+.ui-card__footer {
+  margin-top: auto;
+  padding-top: var(--nk-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--nk-space-3);
+}
+
+.ui-price {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--nk-color-ink);
+}
+
+.ui-price--compare {
+  font-weight: 400;
+  text-decoration: line-through;
+  opacity: 0.55;
+  margin-left: var(--nk-space-2);
+  font-size: 1.4rem;
+}
+
+/* Promo / generic badge */
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nk-space-2);
+  padding: var(--nk-space-2) var(--nk-space-4);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--nk-color-ink);
+  background: var(--nk-color-badge-bg);
+  border-radius: var(--nk-radius-pill);
+  width: fit-content;
+}
+
+.ui-badge--accent {
+  background: var(--nk-color-warm);
+  color: var(--nk-color-ink);
+}
+
+/* Rating stars (product + testimonials) — visual only when no Shopify reviews */
+.ui-rating {
+  display: inline-flex;
+  gap: 0.2rem;
+  align-items: center;
+}
+
+.ui-rating__star {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--nk-color-warm);
+}
+
+.ui-rating__star--empty {
+  color: rgba(26, 26, 46, 0.15);
+}
+
+/* Shopify review metafield stars (Dawn-compatible) */
+.ui-rating--shopify .rating {
+  display: inline-block;
+  margin: 0;
+}
+
+.ui-rating--shopify .rating-star {
+  --color-rating-star: var(--nk-color-warm);
+}
+
+.ui-rating--shopify .rating-text,
+.ui-rating--shopify .rating-count {
+  font-size: 1.2rem;
+}

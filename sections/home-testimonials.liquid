@@ -1,0 +1,235 @@
+{{ 'splide.min.css' | asset_url | stylesheet_tag }}
+{{ 'section-home-testimonials.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #HomeTestimonials-{{ section.id }} .home-testimonials__wrapper {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    #HomeTestimonials-{{ section.id }} .home-testimonials__wrapper {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section id="HomeTestimonials-{{ section.id }}" class="home-testimonials">
+  <div class="page-width">
+    <div class="home-testimonials__wrapper ui-stack ui-stack--lg">
+      {%- if section.settings.heading != blank -%}
+        <header class="home-testimonials__header">
+          <h2 class="ui-heading--2">{{ section.settings.heading | escape }}</h2>
+        </header>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div
+          class="splide home-testimonials__splide"
+          id="HomeTestimonialsSplide-{{ section.id }}"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="{{ section.settings.slider_aria_label | escape }}"
+          data-autoplay="{{ section.settings.autoplay }}"
+          data-interval="{{ section.settings.autoplay_speed | times: 1000 }}"
+        >
+          <div class="splide__track home-testimonials__track">
+            <ul class="splide__list">
+              {%- for block in section.blocks -%}
+                <li class="splide__slide home-testimonials__slide" {{ block.shopify_attributes }}>
+                  <article class="home-testimonials__card">
+                    <div class="home-testimonials__media">
+                      {%- if block.settings.image != blank -%}
+                        {{
+                          block.settings.image
+                          | image_url: width: 700, format: 'webp'
+                          | image_tag:
+                            loading: 'lazy',
+                            widths: '300, 450, 600, 700',
+                            sizes: '(min-width: 990px) 33vw, 90vw',
+                            alt: block.settings.image.alt | default: block.settings.author_name,
+                            class: 'home-testimonials__image'
+                        }}
+                      {%- endif -%}
+                      {%- if block.settings.video_url != blank -%}
+                        <a
+                          class="home-testimonials__video-link focus-inset"
+                          href="{{ block.settings.video_url }}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="{{ section.settings.video_link_aria_prefix | escape }}: {{ block.settings.author_name | escape }}"
+                        >
+                          <span class="home-testimonials__play" aria-hidden="true">
+                            <span class="svg-wrapper">{{ 'icon-play.svg' | inline_asset_content }}</span>
+                          </span>
+                        </a>
+                      {%- endif -%}
+                    </div>
+                    <div class="home-testimonials__body ui-stack ui-stack--sm">
+                      {%- if block.settings.rating > 0 -%}
+                        <div class="ui-rating" aria-hidden="true">
+                          {%- for i in (1..5) -%}
+                            <span class="svg-wrapper ui-rating__star{% if i > block.settings.rating %} ui-rating__star--empty{% endif %}">
+                              {{- 'icon-star.svg' | inline_asset_content -}}
+                            </span>
+                          {%- endfor -%}
+                        </div>
+                      {%- endif -%}
+                      {%- if block.settings.quote != blank -%}
+                        <blockquote class="home-testimonials__quote">
+                          {{ block.settings.quote }}
+                        </blockquote>
+                      {%- endif -%}
+                      <footer class="home-testimonials__cite">
+                        {%- if block.settings.author_name != blank -%}
+                          <p class="home-testimonials__name">{{ block.settings.author_name | escape }}</p>
+                        {%- endif -%}
+                        {%- if block.settings.author_role != blank -%}
+                          <p class="home-testimonials__role ui-text ui-text--sm">{{ block.settings.author_role | escape }}</p>
+                        {%- endif -%}
+                      </footer>
+                    </div>
+                  </article>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        </div>
+        <script src="{{ 'splide.min.js' | asset_url }}" defer="defer"></script>
+        <script src="{{ 'home-testimonials.js' | asset_url }}" defer="defer"></script>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.home-testimonials.name",
+  "tag": "section",
+  "class": "home-testimonials-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.home-testimonials.settings.heading.label",
+      "default": "Loved by families"
+    },
+    {
+      "type": "text",
+      "id": "slider_aria_label",
+      "label": "t:sections.home-testimonials.settings.slider_aria_label.label",
+      "default": "Customer testimonials"
+    },
+    {
+      "type": "text",
+      "id": "video_link_aria_prefix",
+      "label": "t:sections.home-testimonials.settings.video_link_aria_prefix.label",
+      "default": "Play video"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:sections.home-testimonials.settings.autoplay.label",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 15,
+      "step": 1,
+      "unit": "s",
+      "label": "t:sections.home-testimonials.settings.autoplay_speed.label",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "t:sections.home-testimonials.blocks.review.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.home-testimonials.blocks.review.settings.image.label"
+        },
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "t:sections.home-testimonials.blocks.review.settings.video_url.label",
+          "info": "t:sections.home-testimonials.blocks.review.settings.video_url.info"
+        },
+        {
+          "type": "richtext",
+          "id": "quote",
+          "label": "t:sections.home-testimonials.blocks.review.settings.quote.label",
+          "default": "<p>Our kids lived in these pieces all summer.</p>"
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "t:sections.home-testimonials.blocks.review.settings.author_name.label",
+          "default": "Alex M."
+        },
+        {
+          "type": "text",
+          "id": "author_role",
+          "label": "t:sections.home-testimonials.blocks.review.settings.author_role.label",
+          "default": "Parent of two"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "t:sections.home-testimonials.blocks.review.settings.rating.label",
+          "default": 5
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "t:sections.home-testimonials.name",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Alex M.",
+            "author_role": "Parent of two"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Jordan K.",
+            "author_role": "Teacher"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

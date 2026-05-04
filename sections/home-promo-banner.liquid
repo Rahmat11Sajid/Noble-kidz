@@ -1,0 +1,176 @@
+{{ 'section-home-promo-banner.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .home-promo-banner--{{ section.id }} {
+    --home-promo-banner-angle: {{ section.settings.gradient_angle }}deg;
+    --home-promo-banner-c1: {{ section.settings.color_1 }};
+    --home-promo-banner-c2: {{ section.settings.color_middle }};
+    --home-promo-banner-c3: {{ section.settings.color_2 }};
+    --home-promo-banner-btn-text: {{ section.settings.button_text_color }};
+  }
+  {%- if section.settings.custom_gradient_css != blank -%}
+    .home-promo-banner--{{ section.id }} {
+      background: {{ section.settings.custom_gradient_css }};
+    }
+  {%- else -%}
+    .home-promo-banner--{{ section.id }} {
+      background: linear-gradient(
+        var(--home-promo-banner-angle),
+        var(--home-promo-banner-c1) 0%,
+        var(--home-promo-banner-c2) 50%,
+        var(--home-promo-banner-c3) 100%
+      );
+    }
+  {%- endif -%}
+  .home-promo-banner--{{ section.id }} .home-promo-banner__wrapper {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .home-promo-banner--{{ section.id }} .home-promo-banner__wrapper {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="home-promo-banner home-promo-banner--{{ section.id }}">
+  <div class="page-width">
+    <div class="home-promo-banner__wrapper">
+      <div class="home-promo-banner__inner">
+        {%- if section.settings.icon != blank -%}
+          <div class="home-promo-banner__icon" aria-hidden="true">
+            {{
+              section.settings.icon
+              | image_url: width: 80, format: 'webp'
+              | image_tag:
+                loading: 'lazy',
+                widths: '40, 64, 80',
+                sizes: '64px',
+                class: 'home-promo-banner__icon-img',
+                alt: ''
+            }}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="home-promo-banner__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="home-promo-banner__subheading">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a
+            class="home-promo-banner__cta"
+            href="{{ section.settings.button_link | default: '#' }}"
+          >
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.home-promo-banner.name",
+  "tag": "section",
+  "class": "home-promo-banner-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "Decorative icon",
+      "info": "Optional. Use a transparent PNG or SVG (e.g. sparkle). Shown above the heading."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.home-promo-banner.settings.heading.label",
+      "default": "Special Summer Sale!"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.home-promo-banner.settings.text.label",
+      "default": "Up to 40% off on selected toys. Limited time only!"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.home-promo-banner.settings.button_label.label",
+      "default": "Shop Sale Items"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.home-promo-banner.settings.button_link.label"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#e85d75"
+    },
+    {
+      "type": "color",
+      "id": "color_1",
+      "label": "t:sections.home-promo-banner.settings.color_1.label",
+      "default": "#5ab3c4"
+    },
+    {
+      "type": "color",
+      "id": "color_middle",
+      "label": "Gradient center color",
+      "default": "#bca99a"
+    },
+    {
+      "type": "color",
+      "id": "color_2",
+      "label": "t:sections.home-promo-banner.settings.color_2.label",
+      "default": "#e87d85"
+    },
+    {
+      "type": "range",
+      "id": "gradient_angle",
+      "min": 0,
+      "max": 360,
+      "step": 5,
+      "unit": "deg",
+      "label": "t:sections.home-promo-banner.settings.gradient_angle.label",
+      "default": 90
+    },
+    {
+      "type": "textarea",
+      "id": "custom_gradient_css",
+      "label": "t:sections.home-promo-banner.settings.custom_gradient_css.label",
+      "info": "t:sections.home-promo-banner.settings.custom_gradient_css.info"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.home-promo-banner.name"
+    }
+  ]
+}
+{% endschema %}

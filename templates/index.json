@@ -1,0 +1,129 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "home_hero": {
+      "type": "home-hero",
+      "settings": {
+        "badge_text": "Free shipping over $50",
+        "heading": "Playful essentials for little citizens",
+        "subheading": "Thoughtfully made apparel and gear for curious kids — soft fabrics, bold colors, built for every adventure.",
+        "button_label_1": "Shop collection",
+        "button_link_1": "shopify://collections/all",
+        "button_label_2": "Our story",
+        "button_link_2": "",
+        "background_color": "#fff8f3",
+        "padding_top": 52,
+        "padding_bottom": 52
+      }
+    },
+    "home_categories": {
+      "type": "home-categories",
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": { "label": "Newborns", "link": "shopify://collections/all" }
+        },
+        "c2": {
+          "type": "category",
+          "settings": { "label": "Toddlers", "link": "shopify://collections/all" }
+        },
+        "c3": {
+          "type": "category",
+          "settings": { "label": "Kids", "link": "shopify://collections/all" }
+        },
+        "c4": {
+          "type": "category",
+          "settings": { "label": "Accessories", "link": "shopify://collections/all" }
+        }
+      },
+      "block_order": ["c1", "c2", "c3", "c4"],
+      "settings": {
+        "heading": "Shop by category",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "home_bestsellers": {
+      "type": "home-bestsellers",
+      "settings": {
+        "heading": "Bestsellers",
+        "collection": "all",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "show_rating": true,
+        "show_wishlist": true,
+        "wishlist_url": "",
+        "wishlist_aria_label": "Wishlist",
+        "empty_collection_message": "Add products to your collection or choose a collection in this section’s settings.",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "home_promo_banner": {
+      "type": "home-promo-banner",
+      "settings": {
+        "heading": "Spring drop is here",
+        "text": "Fresh colors, softer fabrics, and sizes for every stage.",
+        "button_label": "Shop the edit",
+        "button_link": "shopify://collections/all",
+        "color_1": "#7ec8e3",
+        "color_2": "#ffb685",
+        "gradient_angle": 125,
+        "custom_gradient_css": "",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "home_testimonials": {
+      "type": "home-testimonials",
+      "blocks": {
+        "t1": {
+          "type": "review",
+          "settings": {
+            "quote": "<p>Our kids lived in these pieces all season long.</p>",
+            "author_name": "Alex M.",
+            "author_role": "Parent of two",
+            "rating": 5,
+            "video_url": ""
+          }
+        },
+        "t2": {
+          "type": "review",
+          "settings": {
+            "quote": "<p>Quality that survives recess, art class, and the washing machine.</p>",
+            "author_name": "Jordan K.",
+            "author_role": "Teacher",
+            "rating": 5,
+            "video_url": ""
+          }
+        }
+      },
+      "block_order": ["t1", "t2"],
+      "settings": {
+        "heading": "Loved by families",
+        "slider_aria_label": "Customer testimonials",
+        "video_link_aria_prefix": "Play video",
+        "autoplay": false,
+        "autoplay_speed": 5,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "home_hero",
+    "home_categories",
+    "home_bestsellers",
+    "home_promo_banner",
+    "home_testimonials"
+  ]
+}

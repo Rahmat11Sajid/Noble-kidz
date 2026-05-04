@@ -1,0 +1,166 @@
+{{ 'component-rating.css' | asset_url | stylesheet_tag }}
+{{ 'section-home-bestsellers.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #HomeBestsellers-{{ section.id }} .home-bestsellers__wrapper {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    #HomeBestsellers-{{ section.id }} .home-bestsellers__wrapper {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section id="HomeBestsellers-{{ section.id }}" class="home-bestsellers">
+  <div class="page-width">
+    <div class="home-bestsellers__wrapper ui-stack ui-stack--lg">
+      {%- if section.settings.heading != blank -%}
+        <header class="home-bestsellers__header">
+          <h2 class="ui-heading--2">{{ section.settings.heading | escape }}</h2>
+        </header>
+      {%- endif -%}
+
+      {%- assign collection = section.settings.collection -%}
+      {%- if collection != blank and collection.products.size > 0 -%}
+        <div
+          class="home-bestsellers__grid home-bestsellers__grid--cols-{{ section.settings.columns_mobile }}-{{ section.settings.columns_desktop }}"
+          role="list"
+        >
+          {%- assign limit = section.settings.products_to_show -%}
+          {%- for product in collection.products limit: limit -%}
+            <div role="listitem">
+              {%- liquid
+                assign lazy = true
+                if forloop.index <= 4
+                  assign lazy = false
+                endif
+              -%}
+              {% render 'nk-product-card',
+                product: product,
+                section_id: section.id,
+                show_rating: section.settings.show_rating,
+                show_wishlist: section.settings.show_wishlist,
+                wishlist_url: section.settings.wishlist_url,
+                wishlist_aria_label: section.settings.wishlist_aria_label,
+                lazy_load: lazy
+              %}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <p class="ui-text">{{ section.settings.empty_collection_message }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.home-bestsellers.name",
+  "tag": "section",
+  "class": "home-bestsellers-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.home-bestsellers.settings.heading.label",
+      "default": "Bestsellers"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.home-bestsellers.settings.collection.label"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "t:sections.home-bestsellers.settings.products_to_show.label",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "t:sections.home-bestsellers.settings.columns_desktop.label",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:sections.home-bestsellers.settings.columns_mobile.label",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": true,
+      "label": "t:sections.home-bestsellers.settings.show_rating.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "default": true,
+      "label": "t:sections.home-bestsellers.settings.show_wishlist.label"
+    },
+    {
+      "type": "url",
+      "id": "wishlist_url",
+      "label": "t:sections.home-bestsellers.settings.wishlist_url.label",
+      "info": "t:sections.home-bestsellers.settings.wishlist_url.info"
+    },
+    {
+      "type": "text",
+      "id": "wishlist_aria_label",
+      "label": "t:sections.home-bestsellers.settings.wishlist_aria_label.label",
+      "default": "Wishlist"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.home-bestsellers.settings.age_badge_info.content"
+    },
+    {
+      "type": "text",
+      "id": "empty_collection_message",
+      "label": "t:sections.home-bestsellers.settings.empty_collection_message.label",
+      "default": "Add products to your collection or choose a collection in this section’s settings."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.home-bestsellers.name"
+    }
+  ]
+}
+{% endschema %}

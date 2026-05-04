@@ -1,0 +1,98 @@
+/* Home promo banner — BEM block: home-promo-banner */
+
+.home-promo-banner {
+  border-radius: var(--nk-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--nk-shadow-soft);
+}
+
+.home-promo-banner__wrapper {
+  padding-left: var(--nk-space-4);
+  padding-right: var(--nk-space-4);
+}
+
+.home-promo-banner__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.2rem;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+@media screen and (min-width: 750px) {
+  .home-promo-banner__inner {
+    gap: 1.6rem;
+  }
+}
+
+.home-promo-banner__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.4rem;
+}
+
+.home-promo-banner__icon-img {
+  width: 4.8rem;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+@media screen and (min-width: 750px) {
+  .home-promo-banner__icon-img {
+    width: 6.4rem;
+  }
+}
+
+.home-promo-banner__heading {
+  margin: 0;
+  font-family: var(--nk-font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(2.2rem, 2vw + 1.8rem, 3.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.home-promo-banner__subheading {
+  margin: 0;
+  font-family: var(--nk-font-body);
+  font-size: clamp(1.4rem, 0.6vw + 1.2rem, 1.8rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: #ffffff;
+  max-width: 48rem;
+}
+
+.home-promo-banner__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.8rem;
+  padding: 1.2rem 2.8rem;
+  font-family: var(--nk-font-body);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  color: var(--home-promo-banner-btn-text, #e85d75);
+  background-color: #ffffff;
+  border-radius: var(--nk-radius-pill);
+  border: none;
+  box-shadow: 0 0.4rem 1.6rem rgba(26, 26, 46, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-promo-banner__cta:hover {
+  transform: translateY(-0.15rem);
+  box-shadow: 0 0.6rem 2rem rgba(26, 26, 46, 0.16);
+}
+
+.home-promo-banner__cta:focus-visible {
+  outline: 0.2rem solid #ffffff;
+  outline-offset: 0.2rem;
+}
